@@ -73,7 +73,7 @@ namespace API_Project.Controllers.Auth
                         Role = ExistingUser.Role,
                         UnitId = ExistingUser.UnitId,
                         UserName = ExistingUser.UserName,
-                        //ExistingUser.RoleId,
+                        RoleId = ExistingUser.RoleId,
                     }
                     }
                 });

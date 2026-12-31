@@ -64,6 +64,7 @@ namespace NYK_Blazor_Frontend.Components.Layout
 
         private async Task LoadModulesAsync()
         {
+
             try
             {
                 var request = new Menu { Mode = "GET_MODULES", RoleId = Session.ActiveUser.RoleId ?? null };
@@ -80,6 +81,8 @@ namespace NYK_Blazor_Frontend.Components.Layout
                 var activeMenu = Menus.FirstOrDefault(menu => IsCurrentRoute(menu, currentPath));
                 if (activeMenu is not null)
                     expandedCategory = GetCategory(activeMenu);
+
+            StateHasChanged();
             }
             catch (Exception Error)
             {
@@ -87,7 +90,7 @@ namespace NYK_Blazor_Frontend.Components.Layout
             }
         }
 
-        private void Dispose() => Session.Changed -= OnSessionChanged;
+        public void Dispose() => Session.Changed -= OnSessionChanged;
 
         private bool IsCurrentRoute(Menu menu, string currentPath)
         {
