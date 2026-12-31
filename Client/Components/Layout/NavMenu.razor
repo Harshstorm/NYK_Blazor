@@ -1,0 +1,93 @@
+﻿@inject IApiService Api
+
+<aside class="sidebar-shell">
+    <header class="sidebar-header">
+        <a class="brand" href="/" aria-label="Yard Management home">
+            <span class="brand-mark"><MudIcon Icon="@Icons.Material.Rounded.Dataset" Size="Size.Small" /></span>
+            <span class="brand-copy">
+                <strong>NYK Operations</strong>
+                <small>Yard Management</small>
+            </span>
+        </a>
+        <button class="sidebar-collapse" type="button" aria-label="Toggle navigation" aria-expanded="@isMobileNavOpen" @onclick="ToggleMobileNav">
+            <MudIcon Icon="@(isMobileNavOpen ? Icons.Material.Rounded.Close : Icons.Material.Rounded.Menu)" Size="Size.Small" />
+        </button>
+    </header>
+
+    <label class="sidebar-search">
+        <MudIcon Icon="@Icons.Material.Rounded.Search" Size="Size.Small" />
+        <input aria-label="Search navigation" placeholder="Search modules" @bind="searchText" @bind:event="oninput" />
+        <kbd>⌘ K</kbd>
+    </label>
+
+    <nav class="sidebar-nav @(isMobileNavOpen ? "is-open" : "")" aria-label="Main navigation">
+        @if (Menus.Count > 0)
+        {
+            
+            <NavLink class="nav-link" href="@DashboardRoute" Match="NavLinkMatch.All" title="Dashboard">
+                <MudIcon Icon="@Icons.Material.Rounded.Dashboard" Size="Size.Small" />
+                <span>Dashboard</span>
+            </NavLink>
+
+            @foreach (var category in MenuCategories)
+            {
+                var categoryMenus = GetFilteredMenus(category).ToList();
+                @if (string.IsNullOrWhiteSpace(searchText) || categoryMenus.Count > 0)
+                {
+                    var isExpanded = expandedCategory == category;
+                    <section class="nav-group">
+                        <button class="nav-group-toggle @(isExpanded ? "is-expanded" : "")"
+                                type="button"
+                                aria-expanded="@isExpanded"
+                                aria-controls="@GetCategoryId(category)"
+                                @onclick="@(() => ToggleCategory(category))">
+                            <MudIcon Icon="@GetCategoryIcon(category)" Size="Size.Small" />
+                            <span>@category</span>
+                            <MudIcon Icon="@(isExpanded ? Icons.Material.Rounded.ExpandLess : Icons.Material.Rounded.ExpandMore)"
+                                     Size="Size.Small"
+                                     Class="nav-group-chevron" />
+                        </button>
+                        <div id="@GetCategoryId(category)"
+                             class="nav-group-items"
+                             hidden="@(!isExpanded)">
+                            @if (categoryMenus.Count == 0)
+                            {
+                                <span class="nav-empty">No modules available</span>
+                            }
+                            else
+                            {
+                                @foreach (var menu in categoryMenus)
+                                {
+                                    <NavLink class="nav-link" href="@GetRoute(menu)" Match="@GetMatch(menu)" title="@menu.Name">
+                                        <MudIcon Icon="@GetMenuIcon(menu)" Size="Size.Small" />
+                                        <span>@menu.Name</span>
+                                    </NavLink>
+                                }
+                            }
+                        </div>
+                    </section>
+                }
+            }
+        }
+        else if (!string.IsNullOrWhiteSpace(error))
+        {
+            <p class="nav-error" role="alert">@error</p>
+        }
+        else
+        {
+            <div class="nav-loading" aria-label="Loading navigation"><span></span><span></span><span></span></div>
+        }
+    </nav>
+
+    <footer class="sidebar-footer">
+        <div class="profile-row">
+            <span class="profile-avatar">NY</span>
+            <span class="profile-copy">
+                <strong>NYK Workspace</strong>
+                <small>Operations</small>
+            </span>
+            <MudIcon Icon="@Icons.Material.Rounded.MoreHoriz" Size="Size.Small" Class="profile-menu" />
+        </div>
+    </footer>
+</aside>
+

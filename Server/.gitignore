@@ -1,0 +1,17 @@
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.cache
+*.userosscache
+*.sln.docstates
+
+## .NET Core / Build Results
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+*.nupkg
+project.lock.json
+nupkg/
+.dotnet/

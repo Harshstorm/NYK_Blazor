@@ -1,0 +1,114 @@
+@page "/{OrgId}/app"
+
+<PageTitle>Operations dashboard | NYK</PageTitle>
+
+<section class="dashboard-page">
+    <header class="dashboard-heading">
+        <div>
+            <span class="dashboard-eyebrow">YARD MANAGEMENT</span>
+            <h1>Operations dashboard</h1>
+            <p>Your workspace for daily operations and organisation data.</p>
+        </div>
+        <MudChip T="string" Size="Size.Small" Class="dashboard-sample-chip">
+            Sample dashboard
+        </MudChip>
+    </header>
+
+    <section class="dashboard-welcome">
+        <div class="dashboard-welcome-copy">
+            <span class="dashboard-welcome-label">WORKSPACE OVERVIEW</span>
+            <h2>Welcome to your workspace.</h2>
+            <p>Keep your yard operations and reference data moving from one place.</p>
+            <span class="dashboard-org-id">Organisation ID: @OrgId</span>
+        </div>
+        <div class="dashboard-welcome-art" aria-hidden="true">
+            <span class="dashboard-orbit dashboard-orbit-one"></span>
+            <span class="dashboard-orbit dashboard-orbit-two"></span>
+            <div class="dashboard-art-card">
+                <MudIcon Icon="@Icons.Material.Rounded.Dashboard" Size="Size.Large" />
+                <span>Workspace</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-metrics" aria-label="Sample workspace metrics">
+        <article class="dashboard-metric-card">
+            <span class="dashboard-metric-icon dashboard-metric-blue">
+                <MudIcon Icon="@Icons.Material.Rounded.Apartment" Size="Size.Small" />
+            </span>
+            <div>
+                <span class="dashboard-metric-label">ACTIVE UNITS</span>
+                <strong>12</strong>
+                <small>Example value</small>
+            </div>
+        </article>
+        <article class="dashboard-metric-card">
+            <span class="dashboard-metric-icon dashboard-metric-teal">
+                <MudIcon Icon="@Icons.Material.Rounded.LocalShipping" Size="Size.Small" />
+            </span>
+            <div>
+                <span class="dashboard-metric-label">VEHICLES IN YARD</span>
+                <strong>08</strong>
+                <small>Example value</small>
+            </div>
+        </article>
+        <article class="dashboard-metric-card">
+            <span class="dashboard-metric-icon dashboard-metric-amber">
+                <MudIcon Icon="@Icons.Material.Rounded.FactCheck" Size="Size.Small" />
+            </span>
+            <div>
+                <span class="dashboard-metric-label">PENDING REVIEWS</span>
+                <strong>03</strong>
+                <small>Example value</small>
+            </div>
+        </article>
+    </section>
+
+    <section class="dashboard-quick-access">
+        <div class="dashboard-section-heading">
+            <div>
+                <h2>Quick access</h2>
+                <p>Go directly to a workspace module.</p>
+            </div>
+        </div>
+        <div class="dashboard-link-grid">
+            <a class="dashboard-module-link" href="@($"/{OrgId}/app/organisations")">
+                <span class="dashboard-module-icon">
+                    <MudIcon Icon="@Icons.Material.Rounded.Business" Size="Size.Small" />
+                </span>
+                <span>
+                    <strong>Organisations</strong>
+                    <small>Manage organisation records</small>
+                </span>
+                <MudIcon Icon="@Icons.Material.Rounded.ArrowOutward" Class="dashboard-link-arrow" Size="Size.Small" />
+            </a>
+            <a class="dashboard-module-link" href="@($"/{OrgId}/app/users")">
+                <span class="dashboard-module-icon">
+                    <MudIcon Icon="@Icons.Material.Rounded.People" Size="Size.Small" />
+                </span>
+                <span>
+                    <strong>Users</strong>
+                    <small>Manage workspace access</small>
+                </span>
+                <MudIcon Icon="@Icons.Material.Rounded.ArrowOutward" Class="dashboard-link-arrow" Size="Size.Small" />
+            </a>
+            <a class="dashboard-module-link" href="@($"/{OrgId}/app/units")">
+                <span class="dashboard-module-icon">
+                    <MudIcon Icon="@Icons.Material.Rounded.Apartment" Size="Size.Small" />
+                </span>
+                <span>
+                    <strong>Units</strong>
+                    <small>View and manage units</small>
+                </span>
+                <MudIcon Icon="@Icons.Material.Rounded.ArrowOutward" Class="dashboard-link-arrow" Size="Size.Small" />
+            </a>
+        </div>
+        <p class="dashboard-sample-note">
+            The metrics above are sample values and are not connected to live operational data.
+        </p>
+    </section>
+</section>
+
+@code {
+    [Parameter] public string OrgId { get; set; } = string.Empty;
+}

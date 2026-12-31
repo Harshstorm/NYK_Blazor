@@ -1,0 +1,316 @@
+.entity-page-heading {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    overflow: hidden;
+}
+
+.entity-heading-icon {
+    display: grid;
+    flex: 0 0 54px;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border: 1px solid #eadcf3;
+    border-radius: 15px;
+    background: #f3ebf8;
+    color: #8465a4;
+    box-shadow: 0 5px 14px #8465a41a;
+}
+
+.entity-heading-copy {
+    min-width: 0;
+}
+
+.entity-heading-eyebrow {
+    color: #688875;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.entity-heading-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.entity-page-heading ::deep .entity-heading-chip {
+    border: 1px solid #dce8da;
+    background: #eaf1e7;
+    color: #456b55;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.entity-page-heading h1 {
+    margin: 4px 0 5px;
+    color: #253b32;
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 650;
+    letter-spacing: -0.9px;
+}
+
+.entity-page-heading p {
+    margin: 0;
+    color: #728078;
+    font-size: 13.5px;
+}
+
+@media (max-width: 600px) {
+    .entity-page-heading {
+        min-height: 116px;
+        gap: 14px;
+        padding: 20px;
+    }
+
+    .entity-heading-icon {
+        flex-basis: 46px;
+        width: 46px;
+        height: 46px;
+    }
+}
+
+.entity-grid-panel {
+    margin-top: 16px;
+    overflow: hidden;
+    border: 1px solid #e1e7ec;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 16px #2d3e4b0d;
+}
+
+.entity-grid-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px;
+    border-bottom: 1px solid #e6ebef;
+    background: #fbfcfd;
+}
+
+.entity-grid-search {
+    width: min(100%, 330px);
+}
+
+.entity-grid-tools-left,
+.entity-grid-tools-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.entity-grid-panel ::deep .entity-grid-search .mud-input-outlined-border {
+    border-color: #dce4e9;
+}
+
+.entity-grid-panel ::deep .entity-grid-search .mud-input {
+    background: #fff;
+    font-size: 14px;
+}
+
+.entity-grid-panel ::deep .entity-export-button {
+    min-width: 76px;
+    border-color: #d7e0e6;
+    border-radius: 7px;
+    background: #fff;
+    color: #536978;
+    font-weight: 600;
+    text-transform: none;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.entity-grid-panel ::deep .entity-export-button:hover {
+    border-color: #aab9c3;
+    background: #f0f4f6;
+    color: #2d3e4b;
+}
+
+.entity-grid-panel ::deep .entity-create-button {
+    min-height: 38px;
+    border: 1px solid #263541;
+    border-radius: 7px;
+    background: #2d3e4b;
+    color: #f5f7f8;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: none;
+    box-shadow: 0 2px 5px #2d3e4b20;
+    transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.entity-grid-panel ::deep .entity-create-button:hover {
+    border-color: #354754;
+    background: #354754;
+    box-shadow: 0 3px 8px #2d3e4b2b;
+}
+
+.entity-grid-panel ::deep .entity-export-button:focus-visible,
+.entity-grid-panel ::deep .entity-create-button:focus-visible,
+.entity-grid-panel ::deep .entity-row-action:focus-visible {
+    outline: 3px solid #9aafbd;
+    outline-offset: 2px;
+}
+
+.entity-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.entity-grid-panel ::deep .entity-row-action {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #dce5eb;
+    border-radius: 7px;
+    background: #fff;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.entity-grid-panel ::deep .entity-edit-action {
+    color: #536978;
+    border-color: #dce5eb;
+    background: #f3f6f8;
+}
+
+.entity-grid-panel ::deep .entity-edit-action:hover {
+    border-color: #bac8d1;
+    background: #e9eff3;
+    color: #2d3e4b;
+}
+
+.entity-grid-panel ::deep .entity-delete-action {
+    color: #b84d49;
+    border-color: #efd5d2;
+    background: #fbf0ef;
+}
+
+.entity-grid-panel ::deep .entity-delete-action:hover {
+    border-color: #edc5c1;
+    background: #f8e5e3;
+}
+
+.entity-editor {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #e3e9e1;
+    background: #f6f8f4;
+}
+
+.entity-editor-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.entity-grid-empty {
+    padding: 36px 16px;
+    color: #7a8791;
+    font-size: 13px;
+    text-align: center;
+}
+
+.entity-grid-scroll {
+    overflow-x: auto;
+}
+
+.entity-grid-panel ::deep .entity-data-grid {
+    min-width: 1100px;
+    background: #fff;
+}
+
+.entity-grid-panel ::deep .mud-table-head .mud-table-cell {
+    height: 45px;
+    background: #f0f4f6;
+    color: #5c6e7a;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.entity-grid-panel ::deep .mud-table-body .mud-table-cell {
+    height: 48px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #e8edf0;
+    color: #465662;
+    font-size: 14px;
+}
+
+.entity-grid-panel ::deep .mud-table-row:hover .mud-table-cell {
+    background: #f6f8f9;
+}
+
+.entity-grid-panel ::deep .mud-table-pagination {
+    min-height: 50px;
+    border-top: 1px solid #e6ebef;
+    background: #fbfcfd;
+    color: #71808b;
+    font-size: 13px;
+}
+
+.entity-grid-panel ::deep .entity-code-chip {
+    height: 28px;
+    border-radius: 7px;
+    background: #eaf0f3;
+    color: #435b69;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.entity-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #477b63;
+    font-size: 11px;
+}
+
+.entity-status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #70a981;
+}
+
+
+@media (max-width: 600px) {
+    .entity-grid-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    .entity-grid-tools-left {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .entity-grid-tools-left ::deep .entity-export-button {
+        align-self: flex-start;
+    }
+
+    .entity-grid-search {
+        width: 100%;
+    }
+
+    .entity-grid-tools-right {
+        justify-content: flex-end;
+    }
+
+    .entity-editor {
+        grid-template-columns: 1fr;
+        padding: 16px;
+    }
+
+    .entity-editor-actions {
+        justify-content: flex-end;
+    }
+}

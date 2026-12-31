@@ -1,0 +1,45 @@
+@inject NavigationManager Navigation
+
+@using NYK_Blazor_Frontend.Components.Dialogs
+
+<MudDialog Class="session-expiry-dialog">
+    <DialogContent>
+        <div class="session-expiry-content">
+            <div class="session-expiry-icon">
+                <MudIcon Icon="@Content.Icon" Size="Size.Large" />
+            </div>
+
+            <span class="session-expiry-eyebrow">@Content.Eyebrow</span>
+            <MudText Typo="Typo.h5" Class="session-expiry-title">
+                @Content.Title
+            </MudText>
+            <MudText Typo="Typo.body1" Class="session-expiry-message">
+                @Content.Message
+            </MudText>
+
+            <div class="session-expiry-note">
+                <MudIcon Icon="@Icons.Material.Rounded.Info" Size="Size.Small" />
+                <span>@Content.Note</span>
+            </div>
+        </div>
+    </DialogContent>
+
+    <DialogActions>
+        <div class="session-expiry-actions">
+            <MudButton OnClick="GoToLogin"
+                       Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       EndIcon="@Icons.Material.Rounded.ArrowForward"
+                       Class="session-expiry-login-button">
+                Go to sign in
+            </MudButton>
+        </div>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [Parameter, EditorRequired]
+    public SessionDialogContent Content { get; set; } = default!;
+
+    private void GoToLogin() => Navigation.NavigateTo("/login", forceLoad: true);
+}

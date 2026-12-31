@@ -1,0 +1,50 @@
+<MudDialog Class="organisation-list-dialog">
+    <TitleContent>
+        <div class="organisation-dialog-heading">
+            <span class="organisation-dialog-icon">
+                <MudIcon Icon="@Icons.Material.Rounded.Business" Size="Size.Medium" />
+            </span>
+            <div class="organisation-dialog-heading-copy">
+                <MudText Typo="Typo.h6" Class="organisation-dialog-title">Your organisations</MudText>
+                <MudText Typo="Typo.body2" Class="organisation-dialog-subtitle">
+                    These organisations are available to your account.
+                </MudText>
+            </div>
+            <span class="organisation-count">@Organisations.Count</span>
+        </div>
+    </TitleContent>
+
+    <DialogContent>
+        <div class="organisation-list">
+            @foreach (var organisation in Organisations)
+            {
+                <button type="button"
+                        class="organisation-card"
+                        aria-label="@($"Continue with {organisation.OrgName}")"
+                        @onclick="() => OpenOrganisation(organisation)">
+                    <span class="organisation-card-icon">
+                        <MudIcon Icon="@Icons.Material.Rounded.Domain" Size="Size.Small" />
+                    </span>
+                    <div class="organisation-card-copy">
+                        <MudText Typo="Typo.subtitle1" Class="organisation-card-name">
+                            @organisation.OrgName
+                        </MudText>
+                        @if (!string.IsNullOrWhiteSpace(organisation.OrgCode))
+                        {
+                            <span class="organisation-card-code">@organisation.OrgCode</span>
+                        }
+                    </div>
+                    <MudIcon Icon="@Icons.Material.Rounded.ArrowForward" Class="organisation-card-arrow" />
+                </button>
+            }
+        </div>
+    </DialogContent>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter, EditorRequired] public List<Organisation> Organisations { get; set; } = [];
+
+    private void OpenOrganisation(Organisation organisation) =>
+        MudDialog.Close(DialogResult.Ok(organisation.Id));
+}

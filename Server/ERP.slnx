@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+  </Folder>
+  <Project Path="../Repository/Repository.csproj" Id="26008a09-63dc-4d3e-9ac8-f5d84e78cb74" />
+  <Project Path="../Shared/Shared.csproj" Id="9a815155-f74a-46da-a074-3890bea097c6" />
+  <Project Path="API Project.csproj" />
+</Solution>

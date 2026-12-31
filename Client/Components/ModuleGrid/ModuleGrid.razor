@@ -1,0 +1,154 @@
+﻿@page "/{OrgId}/app/{ModuleId}"
+@using NYK_Blazor_Frontend.Components.Admin
+
+@* <Privileges/> *@
+
+@if (!isOrgIdValid)
+{
+    <MudAlert Severity="Severity.Error">The organisation ID in this URL is invalid.</MudAlert>
+    return;
+}
+
+@if (ActiveModule is null)
+{
+    <MudText>@($"{ModuleId} is not configured")</MudText>
+    return;
+}
+
+<PageTitle>@ActiveModule.Name</PageTitle>
+
+<header class="entity-page-heading">
+    <span class="entity-heading-icon" aria-hidden="true">
+        <MudIcon Icon="@Icons.Material.Rounded.Badge" Size="Size.Medium" />
+    </span>
+    <div class="entity-heading-copy">
+        <span class="entity-heading-eyebrow">Master data</span>
+        <div class="entity-heading-title">
+            <h1>@ActiveModule.Name</h1>
+            <MudChip T="string" Size="Size.Small" Class="entity-heading-chip">Directory</MudChip>
+        </div>
+        @if (!string.IsNullOrWhiteSpace(ActiveModule.Description))
+        {
+            <p>@ActiveModule.Description</p>
+        }
+    </div>
+</header>
+
+@if(ActiveModule.Page != null)
+{
+    <DynamicComponent @key="ActiveModule.Id" Type="ActiveModule.Page" />
+    return;
+}
+
+<section class="entity-grid-panel">
+    <div class="entity-grid-toolbar">
+        <div class="entity-grid-tools-left">
+            <MudTextField
+                T="string"
+                @bind-Value="searchText"
+                Placeholder="@($"Search {ActiveModule.PluralName}")"
+                Adornment="Adornment.Start"
+                AdornmentIcon="@Icons.Material.Rounded.Search"
+                Variant="Variant.Outlined"
+                Margin="Margin.Dense"
+                Immediate="true"
+                Class="entity-grid-search" />
+            <MudButton
+                Variant="Variant.Outlined"
+                StartIcon="@Icons.Material.Rounded.PictureAsPdf"
+                Class="entity-export-button"
+                OnClick="Print">
+                PDF
+            </MudButton>
+        </div>
+        <div class="entity-grid-tools-right">
+            <MudButton
+                Variant="Variant.Filled"
+                Color="Color.Primary"
+                StartIcon="@Icons.Material.Rounded.Add"
+                Class="entity-create-button"
+                Disabled="isLoading || isSaving"
+                OnClick="@Create">
+                Create @ActiveModule.Name
+            </MudButton>
+        </div>
+    </div>
+
+    @if (isLoading)
+    {
+        <MudProgressLinear Indeterminate="true" Color="Color.Primary" />
+    }
+
+    @if (!string.IsNullOrWhiteSpace(error))
+    {
+        <MudAlert Severity="Severity.Error" Class="ma-3">@error</MudAlert>
+    }
+
+    <div class="entity-grid-scroll">
+        <MudDataGrid
+            T="Dictionary<string, System.Text.Json.JsonElement>"
+            Items="FilteredRows"
+            Dense="false"
+            Hover="true"
+            Striped="false"
+            RowsPerPage="10"
+            Class="entity-data-grid">
+            <Columns>
+                @foreach (var field in ActiveModule.DataFields.Where(field => field.ShowInGrid))
+                {
+                    var column = field;
+                    <TemplateColumn Title="@column.Label" Sortable="false">
+                        <CellTemplate>
+                            @if (IsCodeField(column.Key))
+                            {
+                                <MudChip T="string" Size="Size.Small" Class="entity-code-chip">
+                                    @GridHelper.GetCellValue(context.Item, column.Key)
+                                </MudChip>
+                            }
+                            else
+                            {
+                                @GridHelper.GetCellValue(context.Item, column.Key)
+                            }
+                        </CellTemplate>
+                    </TemplateColumn>
+                }
+                <TemplateColumn Title="Actions" Sortable="false" Filterable="false">
+                    <CellTemplate>
+                        <div class="entity-row-actions">
+                            <MudTooltip Text="Edit">
+                                <MudIconButton
+                                    Icon="@Icons.Material.Rounded.Edit"
+                                    Color="Color.Default"
+                                    Size="Size.Small"
+                                    Class="entity-row-action entity-edit-action"
+                                    Disabled="isSaving"
+                                    OnClick="@(() => Edit(context.Item))" />
+                            </MudTooltip>
+                            <MudTooltip Text="Delete">
+                                <MudIconButton
+                                    Icon="@Icons.Material.Rounded.Delete"
+                                    Color="Color.Default"
+                                    Size="Size.Small"
+                                    Class="entity-row-action entity-delete-action"
+                                    Disabled="isSaving"
+                                    OnClick="@(() => DeleteAsync(context.Item))" />
+                            </MudTooltip>
+                        </div>
+                    </CellTemplate>
+                </TemplateColumn>
+            </Columns>
+            <PagerContent>
+                <MudDataGridPager
+                    T="Dictionary<string, System.Text.Json.JsonElement>"
+                    PageSizeOptions="new int[] { 10, 25, 50 }" />
+            </PagerContent>
+            <NoRecordsContent>
+                <div class="entity-grid-empty">
+                    @(string.IsNullOrWhiteSpace(searchText)
+                    ? $"No {ActiveModule.PluralName.ToLowerInvariant()} found."
+                    : "No records match your search.")
+                </div>
+            </NoRecordsContent>
+        </MudDataGrid>
+    </div>
+</section>

@@ -1,0 +1,306 @@
+.ai-chat {
+    position: fixed;
+    right: 28px;
+    bottom: 24px;
+    z-index: 20;
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ai-chat-launcher {
+    display: inline-flex;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #347dd0, #245da8);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    box-shadow: 0 10px 24px #246fc540, 0 2px 5px #1e4f8e30;
+    transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.ai-chat-launcher:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px #246fc54a, 0 3px 7px #1e4f8e30;
+}
+
+.ai-chat-launcher:focus-visible,
+.ai-chat-close:focus-visible,
+.ai-chat-composer button:focus-visible {
+    outline: 3px solid #8fc0f5;
+    outline-offset: 3px;
+}
+
+.ai-chat-launcher ::deep svg {
+    width: 18px;
+    height: 18px;
+}
+
+.ai-chat-panel {
+    display: flex;
+    width: min(390px, calc(100vw - 32px));
+    height: min(540px, calc(100dvh - 112px));
+    min-height: 360px;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e4eaf2;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 20px 60px #203b5a26, 0 4px 14px #203b5a12;
+    animation: ai-chat-appear 180ms ease-out;
+}
+
+.ai-chat-header {
+    display: flex;
+    min-height: 76px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    border-bottom: 1px solid #edf0f5;
+    background: linear-gradient(115deg, #f8fbff, #fff 80%);
+}
+
+.ai-chat-heading {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 12px;
+}
+
+.ai-chat-mark,
+.ai-message-mark {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid #dceaff;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #f1f7ff, #e5efff);
+    color: #286fc0;
+}
+
+.ai-chat-mark {
+    width: 42px;
+    height: 42px;
+}
+
+.ai-chat-heading > div {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ai-chat-heading strong {
+    color: #26364a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ai-chat-heading > div > span {
+    overflow: hidden;
+    color: #7a8798;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ai-chat-close {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: #7b8797;
+    cursor: pointer;
+}
+
+.ai-chat-close:hover {
+    border-color: #e8edf4;
+    background: #f5f7fa;
+    color: #344054;
+}
+
+.ai-chat-preview {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 14px 16px 0;
+    padding: 10px 11px;
+    border: 1px solid #e3edf9;
+    border-radius: 11px;
+    background: #f5f9ff;
+    color: #5c7190;
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+.ai-chat-preview ::deep svg {
+    width: 15px;
+    height: 15px;
+    flex: 0 0 auto;
+    color: #5685bd;
+}
+
+.ai-chat-messages {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px 16px;
+    overflow-y: auto;
+}
+
+.ai-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.ai-message-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+}
+
+.ai-message-mark ::deep svg {
+    width: 15px;
+    height: 15px;
+}
+
+.ai-message p {
+    max-width: 84%;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid #e8edf4;
+    border-radius: 4px 13px 13px;
+    background: #f7f9fc;
+    color: #455369;
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.ai-message-user {
+    justify-content: flex-end;
+}
+
+.ai-message-user p {
+    border-color: #d7e8fb;
+    border-radius: 13px 4px 13px 13px;
+    background: #edf5ff;
+    color: #285581;
+}
+
+.ai-chat-composer {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin: 0 14px;
+    padding: 10px 10px 10px 14px;
+    border: 1px solid #e0e6ee;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 3px 12px #263b560a;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.ai-chat-composer:focus-within {
+    border-color: #9dc2ed;
+    box-shadow: 0 0 0 3px #246fc513;
+}
+
+.ai-chat-composer textarea {
+    width: 100%;
+    min-height: 24px;
+    max-height: 80px;
+    resize: vertical;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #344054;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.ai-chat-composer textarea::placeholder {
+    color: #9aa5b4;
+}
+
+.ai-chat-composer button {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    place-items: center;
+    border: 0;
+    border-radius: 11px;
+    background: #286fc0;
+    color: #fff;
+    cursor: pointer;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+.ai-chat-composer button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: #1d5da8;
+}
+
+.ai-chat-composer button:disabled {
+    background: #e8edf4;
+    color: #a4afbd;
+    cursor: not-allowed;
+}
+
+.ai-chat-caption {
+    padding: 9px 16px 14px;
+    color: #9aa5b4;
+    font-size: 10px;
+    text-align: center;
+}
+
+@keyframes ai-chat-appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.985);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 700px) {
+    .ai-chat {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .ai-chat-panel {
+        height: min(540px, calc(100dvh - 96px));
+        min-height: 320px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-chat-launcher,
+    .ai-chat-composer,
+    .ai-chat-composer button {
+        transition: none;
+    }
+
+    .ai-chat-panel {
+        animation: none;
+    }
+}

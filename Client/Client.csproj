@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>NYK_Blazor_Frontend</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+  <Target Name="KillLockedFrontendProcess" BeforeTargets="BeforeBuild" Condition="'$(Configuration)' == 'Debug' and '$(OS)' == 'Windows_NT'">
+  <Exec Command="taskkill /F /IM NYK_Blazor_Frontend.exe /FI &quot;USERNAME eq %USERNAME%&quot; 2&gt;nul || exit 0" IgnoreExitCode="true" />
+</Target>
+
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
+    <PackageReference Include="Markdig" Version="1.8.0" />
+    <PackageReference Include="MudBlazor" Version="9.14.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Shared\Shared.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,144 @@
+<PageTitle>Privileges</PageTitle>
+
+<main class="privileges-page">
+    <div class="permissions-layout">
+        <section class="roles-panel" aria-labelledby="roles-heading">
+            <header class="panel-heading">
+                <span class="panel-icon" aria-hidden="true">
+                    <MudIcon Icon="@Icons.Material.Rounded.Badge" />
+                </span>
+                <div>
+                    <span class="eyebrow">ACCESS CONTROL</span>
+                    <h2 id="roles-heading">Choose a role</h2>
+                </div>
+            </header>
+
+            <div class="role-field">
+                <MudSelect T="string"
+                           @bind-Value="SelectedRole"
+                           @bind-Value:after="@(() => HandleRoleChanged(SelectedRole))"
+                           Label="Selected role"
+                           Variant="Variant.Outlined"
+                           Margin="Margin.Normal"
+                           FullWidth="true"
+                           Class="role-select">
+                    @foreach (var role in Roles)
+                    {
+                        <MudSelectItem T="string" Value="@role.Role">@role.Role</MudSelectItem>
+                    }
+                </MudSelect>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(RolesLoadingError))
+            {
+                <MudAlert Severity="Severity.Error" Variant="Variant.Outlined" Class="role-load-error">
+                    @RolesLoadingError
+                </MudAlert>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(SaveSuccessMessage))
+            {
+                <div class="save-success-message" role="status" aria-live="polite">
+                    <span class="save-success-icon" aria-hidden="true">
+                        <MudIcon Icon="@Icons.Material.Rounded.Check" Size="Size.Small" />
+                    </span>
+                    <span>@SaveSuccessMessage</span>
+                </div>
+            }
+
+            <div class="role-actions" aria-label="Role permission actions">
+                <MudButton Variant="Variant.Outlined"
+                           Color="Color.Default"
+                           Disabled="@IsSavingModules"
+                           OnClick="CancelChangesAsync"
+                           Class="role-cancel-button">
+                    Cancel
+                </MudButton>
+                <MudButton Variant="Variant.Filled"
+                           Color="Color.Primary"
+                           Disabled="@(string.IsNullOrWhiteSpace(SelectedRole) || IsSavingModules)"
+                           OnClick="SaveChangesAsync"
+                           Class="role-save-button">
+                    @(IsSavingModules ? "Saving..." : "Save Changes")
+                </MudButton>
+            </div>
+        </section>
+
+        <section class="modules-panel" aria-labelledby="permissions-heading">
+            <header class="modules-heading">
+                <div>
+                    <span class="eyebrow">ROLE ACCESS</span>
+                    <h2 id="permissions-heading">Module permissions</h2>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(SelectedRole))
+                {
+                    <span class="selection-count">
+                        <strong>@AssignedModuleCount</strong> selected
+                    </span>
+                }
+                else
+                {
+                    <span class="selection-count selection-count-muted">No role selected</span>
+                }
+            </header>
+
+            @if (!string.IsNullOrWhiteSpace(ModulesLoadingError))
+            {
+                <div class="module-load-error" role="alert">
+                    <MudAlert Severity="Severity.Error" Variant="Variant.Outlined">
+                        @ModulesLoadingError
+                    </MudAlert>
+                </div>
+            }
+            else if (Modules.Count > 0)
+            {
+                <div class="modules-grid" role="list">
+                    @foreach (var module in Modules)
+                    {
+                        <article class="module-card @(module.Assigned == 1 ? "is-assigned" : "")"
+                                 role="checkbox"
+                                 aria-checked="@((module.Assigned == 1).ToString().ToLowerInvariant())"
+                                 tabindex="0"
+                                 @onclick="@(() => ToggleModule(module))"
+                                 @onkeydown="@(args => ToggleModuleFromKeyboard(args, module))">
+                            <div class="module-card-top">
+                                <span class="module-icon" aria-hidden="true">
+                                    <MudIcon Icon="@Icons.Material.Rounded.Apps" Size="Size.Small" />
+                                </span>
+                                <span class="module-selection-indicator"
+                                      aria-label="@(module.Assigned == 1 ? "Selected" : "Not selected")">
+                                    @if (module.Assigned == 1)
+                                    {
+                                        <MudIcon Icon="@Icons.Material.Rounded.Check" Size="Size.Small" />
+                                    }
+                                </span>
+                            </div>
+                            <div class="module-details">
+                                <h3>@module.Name</h3>
+                                <span class="module-category">
+                                    @(string.IsNullOrWhiteSpace(module.Category) ? "General" : module.Category)
+                                </span>
+                            </div>
+                            @if (!string.IsNullOrWhiteSpace(module.Route))
+                            {
+                                <div class="module-route">
+                                    <MudIcon Icon="@Icons.Material.Rounded.Link" Size="Size.Small" aria-hidden="true" />
+                                    <span>@module.Route</span>
+                                </div>
+                            }
+                        </article>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="permissions-empty" role="status">
+                    <span class="empty-icon" aria-hidden="true">
+                        <MudIcon Icon="@Icons.Material.Rounded.Apps" Size="Size.Large" />
+                    </span>
+                    <h3>Permission controls aren’t available yet</h3>
+                </div>
+            }
+        </section>
+    </div>
+</main>

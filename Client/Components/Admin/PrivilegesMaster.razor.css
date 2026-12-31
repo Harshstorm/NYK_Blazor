@@ -1,0 +1,449 @@
+.privileges-page {
+    max-width: 1180px;
+    margin: 0 auto;
+    color: #233247;
+}
+
+.permissions-layout {
+    display: grid;
+    grid-template-columns: minmax(270px, 0.78fr) minmax(0, 2fr);
+    align-items: start;
+    gap: 22px;
+    margin-top: 18px;
+}
+
+.roles-panel,
+.modules-panel {
+    border: 1px solid #e6ebf1;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(32, 52, 75, 0.055);
+}
+
+.roles-panel {
+    padding: 24px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.panel-icon {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid #e8def2;
+    border-radius: 14px;
+    background: #f5eff9;
+    color: #8062a0;
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 4px;
+    color: #72839a;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+}
+
+.panel-heading h2,
+.modules-heading h2 {
+    margin: 0;
+    color: #26364a;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+}
+
+.panel-heading p,
+.modules-heading p {
+    margin: 4px 0 0;
+    color: #718096;
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+.role-field {
+    padding: 0 0 22px;
+}
+
+.role-load-error {
+    margin: -10px 0 16px;
+}
+
+.save-success-message {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: -7px 0 14px;
+    padding: 10px 11px;
+    border: 1px solid #cfe7d8;
+    border-radius: 8px;
+    background: #f2faf5;
+    color: #286344;
+    font-size: 11px;
+    font-weight: 600;
+    animation: save-success-enter 240ms ease-out both;
+}
+
+.save-success-icon {
+    display: grid;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 50%;
+    background: #d9f0e1;
+    color: #287349;
+    animation: save-success-check 350ms 100ms ease-out both;
+}
+
+@keyframes save-success-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes save-success-check {
+    from {
+        transform: scale(0.7);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .save-success-message,
+    .save-success-icon {
+        animation: none;
+    }
+}
+
+.role-select ::deep .mud-input-label,
+.role-select ::deep .mud-select-input {
+    font-size: 13px;
+}
+
+.role-select ::deep .mud-input-outlined-border {
+    border-color: #dce4ec;
+}
+
+.role-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 2px;
+    padding-top: 14px;
+    border-top: 1px solid #edf1f5;
+}
+
+.role-actions ::deep .mud-button {
+    min-width: 82px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 7px;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-transform: none;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    box-shadow: none;
+}
+
+.role-cancel-button {
+    border-color: #d8dee6 !important;
+    background: #fff !important;
+    color: #394657 !important;
+}
+
+.role-cancel-button:hover:not(:disabled) {
+    border-color: #bbc5d0 !important;
+    background: #f7f8fa !important;
+    color: #253247 !important;
+}
+
+.role-save-button {
+    border: 1px solid #2f7651 !important;
+    background: #398660 !important;
+    color: #fff !important;
+}
+
+.role-save-button:hover:not(:disabled) {
+    border-color: #286a46 !important;
+    background: #327954 !important;
+}
+
+.role-save-button:disabled {
+    border-color: #e3e7ec !important;
+    background: #edf0f3 !important;
+    color: #9aa4af !important;
+    box-shadow: none !important;
+}
+
+.modules-panel {
+    min-height: 322px;
+    padding: 25px 27px 22px;
+}
+
+.modules-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #edf1f5;
+}
+
+.modules-heading h2 {
+    font-size: 17px;
+}
+
+.modules-heading p {
+    font-size: 12px;
+}
+
+.selection-count {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border: 1px solid #e5ebf1;
+    border-radius: 20px;
+    background: #fbfcfd;
+    color: #718096;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.selection-count strong {
+    color: #8062a0;
+}
+
+.selection-count-muted {
+    color: #9aa7b6;
+}
+
+.permissions-empty {
+    display: flex;
+    min-height: 205px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 16px 14px;
+    text-align: center;
+}
+
+.empty-icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 15px;
+    place-items: center;
+    border: 1px solid #e3ebf4;
+    border-radius: 16px;
+    background: #f2f6fb;
+    color: #6684a5;
+}
+
+.permissions-empty h3 {
+    margin: 0;
+    color: #3b4d63;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.module-load-error {
+    padding: 28px 16px 14px;
+}
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    padding-top: 16px;
+}
+
+.module-card {
+    position: relative;
+    display: flex;
+    min-height: 138px;
+    flex-direction: column;
+    padding: 16px;
+    border: 1px solid #e5ebf3;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 5px 16px rgba(32, 52, 75, 0.045);
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.module-card:hover {
+    border-color: #d4dde8;
+    box-shadow: 0 9px 22px rgba(32, 52, 75, 0.09);
+    transform: translateY(-2px);
+}
+
+.module-card:focus-visible {
+    border-color: #8062a0;
+    box-shadow: 0 0 0 3px rgba(128, 98, 160, 0.16);
+}
+
+.module-card.is-assigned {
+    border-color: #8062a0;
+    background: linear-gradient(145deg, #fff 65%, #f7f2fa);
+    box-shadow: 0 8px 20px rgba(128, 98, 160, 0.11);
+}
+
+.module-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.module-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border: 1px solid #e7e0ef;
+    border-radius: 11px;
+    background: #f6f1fa;
+    color: #8062a0;
+}
+
+.module-card.is-assigned .module-icon {
+    border-color: #ded3e8;
+    background: #ede5f3;
+    color: #8062a0;
+}
+
+.module-selection-indicator {
+    display: grid;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    border: 1.5px solid #ccd6e2;
+    border-radius: 7px;
+    background: #fff;
+    color: #fff;
+    transition: all 160ms ease;
+}
+
+.module-card.is-assigned .module-selection-indicator {
+    border-color: #8062a0;
+    background: #8062a0;
+}
+
+.module-details {
+    display: grid;
+    min-width: 0;
+    gap: 5px;
+}
+
+.module-details h3 {
+    overflow: hidden;
+    margin: 0;
+    color: #40546c;
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.module-category {
+    color: #8090a2;
+    font-size: 10px;
+}
+
+.module-route {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 5px;
+    margin-top: auto;
+    padding-top: 10px;
+    color: #7d8da1;
+    font-size: 9px;
+}
+
+.module-route ::deep .mud-icon-root {
+    flex: 0 0 auto;
+}
+
+.module-route span {
+    max-width: 100%;
+    overflow: hidden;
+    padding: 4px 7px;
+    border: 1px solid #edf1f5;
+    border-radius: 20px;
+    background: #f8fafc;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.permissions-empty p {
+    max-width: 330px;
+    margin: 5px 0 0;
+    color: #7a899b;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+    .permissions-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .roles-panel,
+    .modules-panel {
+        padding: 21px;
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .panel-heading {
+        align-items: flex-start;
+    }
+
+    .modules-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .permissions-empty {
+        min-height: 180px;
+        padding-right: 4px;
+        padding-left: 4px;
+    }
+
+    .modules-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

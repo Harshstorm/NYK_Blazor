@@ -1,0 +1,145 @@
+﻿@* @page "/" *@
+@inject IApiService Api
+
+<PageTitle>Operations Overview</PageTitle>
+
+@* <section class="dashboard-page">
+    <header class="dashboard-heading">
+        <div>
+            <div class="page-eyebrow"><span></span> YARD MANAGEMENT</div>
+            <h1>Operations overview</h1>
+            <p>Your workspace for managing yard operations and reference data.</p>
+        </div>
+        <a class="dashboard-action" href="#quick-access">
+            Explore modules
+            <MudIcon Icon="@Icons.Material.Rounded.ArrowForward" Size="Size.Small" />
+        </a>
+    </header>
+
+    <section class="welcome-panel">
+        <div class="welcome-copy">
+            <span class="welcome-label">NYK OPERATIONS</span>
+            <h2>Everything in one place.</h2>
+            <p>Access your tools and manage your workspace from a single view.</p>
+            <a href="#quick-access">Go to quick access <span>→</span></a>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+            <span class="art-orbit orbit-one"></span>
+            <span class="art-orbit orbit-two"></span>
+            <span class="art-spark spark-one"></span>
+            <span class="art-spark spark-two"></span>
+            <div class="art-card">
+                <MudIcon Icon="@Icons.Material.Rounded.Dashboard" Size="Size.Large" />
+                <span>Workspace</span>
+                <i></i><i></i><i></i>
+            </div>
+        </div>
+        <div class="welcome-glow"></div>
+    </section>
+
+    <section class="overview-cards" aria-label="Workspace summary">
+        <article class="overview-card">
+            <span class="summary-icon blue"><MudIcon Icon="@Icons.Material.Rounded.GridView" Size="Size.Small" /></span>
+            <div>
+                <span class="summary-label">AVAILABLE MODULES</span>
+                <strong>@(isLoading ? "—" : Menus.Count.ToString())</strong>
+                <small>Ready in your workspace</small>
+            </div>
+        </article>
+        <article class="overview-card">
+            <span class="summary-icon violet"><MudIcon Icon="@Icons.Material.Rounded.AdminPanelSettings" Size="Size.Small" /></span>
+            <div>
+                <span class="summary-label">ACCESS</span>
+                <strong>Managed</strong>
+                <small>Available modules reflect your access</small>
+            </div>
+        </article>
+        <article class="overview-card">
+            <span class="summary-icon mint"><MudIcon Icon="@Icons.Material.Rounded.Apartment" Size="Size.Small" /></span>
+            <div>
+                <span class="summary-label">WORKSPACE</span>
+                <strong>Yard operations</strong>
+                <small>NYK management tools</small>
+            </div>
+        </article>
+    </section>
+
+    <section class="quick-access" id="quick-access">
+        <div class="section-heading">
+            <div>
+                <h2>Quick access</h2>
+                <p>Jump into a module to continue your work.</p>
+            </div>
+            @if (!isLoading && Menus.Count > 0)
+            {
+                <span class="module-count">@Menus.Count modules</span>
+            }
+        </div>
+
+        @if (isLoading)
+        {
+            <div class="quick-access-empty">Loading your modules…</div>
+        }
+        else if (!string.IsNullOrWhiteSpace(error))
+        {
+            <div class="quick-access-error" role="alert">@error</div>
+        }
+        else if (Menus.Count == 0)
+        {
+            <div class="quick-access-empty">No modules are available for this workspace.</div>
+        }
+        else
+        {
+            <div class="module-grid">
+                @foreach (var menu in Menus.Take(6))
+                {
+                    <a class="module-card" href="@GetRoute(menu)">
+                        <span class="module-card-icon"><MudIcon Icon="@GetMenuIcon(menu)" Size="Size.Small" /></span>
+                        <span class="module-card-copy">
+                            <strong>@menu.Name</strong>
+                            <small>@(string.IsNullOrWhiteSpace(menu.Description) ? "Open module" : menu.Description)</small>
+                        </span>
+                        <MudIcon Icon="@Icons.Material.Rounded.ArrowOutward" Size="Size.Small" Class="module-card-arrow" />
+                    </a>
+                }
+            </div>
+        }
+    </section>
+</section> *@
+
+@code {
+    // private List<Menu> Menus = new();
+    // private string? error;
+    // private bool isLoading = true;
+
+    // protected override async Task OnInitializedAsync()
+    // {
+    //     var response = await Api.PostAsync<Menu, Menu>("Api/Menus/Menus_CRUD", new Menu { Mode = "GET_MODULES" });
+    //     isLoading = false;
+
+    //     if (response.Success == true)
+    //         Menus = response.Data ?? new();
+    //     else
+    //         error = response.Message;
+    // }
+
+    // private static string GetRoute(Menu menu) =>
+    //     string.IsNullOrWhiteSpace(menu.Route) ? "/" : menu.Route;
+
+    // private static string GetMenuIcon(Menu menu)
+    // {
+    //     var name = menu.Name.ToLowerInvariant();
+
+    //     if (name.Contains("dashboard")) return Icons.Material.Rounded.Dashboard;
+    //     if (name.Contains("organisation") || name.Contains("organization")) return Icons.Material.Rounded.Business;
+    //     if (name.Contains("user")) return Icons.Material.Rounded.People;
+    //     if (name.Contains("role") || name.Contains("privilege")) return Icons.Material.Rounded.AdminPanelSettings;
+    //     if (name.Contains("unit")) return Icons.Material.Rounded.Apartment;
+    //     if (name.Contains("report")) return Icons.Material.Rounded.BarChart;
+    //     if (name.Contains("setting")) return Icons.Material.Rounded.Settings;
+    //     if (name.Contains("parking")) return Icons.Material.Rounded.LocalParking;
+    //     if (name.Contains("vehicle") || name.Contains("vessel")) return Icons.Material.Rounded.DirectionsCar;
+
+    //     return Icons.Material.Rounded.GridView;
+    // }
+}

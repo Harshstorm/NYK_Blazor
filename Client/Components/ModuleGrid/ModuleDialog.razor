@@ -1,0 +1,86 @@
+<MudDialog Class="module-dialog">
+    <TitleContent>
+        <div class="module-dialog-title">
+            <div class="module-dialog-title-icon">
+                <MudIcon Icon="@Icons.Material.Outlined.EditNote" />
+            </div>
+            <div>
+                <MudText Typo="Typo.h6">@ActionType @ActiveModule.Name</MudText>
+                <MudText Typo="Typo.body2" Class="module-dialog-subtitle">
+                    Enter the details below and save your changes.
+                </MudText>
+            </div>
+        </div>
+    </TitleContent>
+
+    <DialogContent>
+        <MudForm @ref="form" Class="module-dialog-form">
+
+            <MudGrid Spacing="3">
+                @foreach( var Field in ActiveModule.DataFields.Where(f => f.ShowInForm))
+                {
+                    var key = Field.Key;
+                    var FieldLayout = Field.Layout ?? ActiveModule.Layout;
+
+                    if (Field.Type == "Select")
+                    {
+                        <MudItem xs="@((int)FieldLayout)">
+                            <MudSelect
+                                T="string"
+                                @bind-Value="FormValues[key]"
+                                @bind-Value:after="@(()=> FormValuesChanged(key))"
+                                Label="@Field.Label"
+                                Placeholder="@Field.Placeholder"
+                                Required="@Field.Required"
+                                AdornmentIcon="@Icons.Material.Filled.Fastfood"
+                                AdornmentColor="Color.Primary"
+                                Variant="Variant.Outlined"
+                                Margin="Margin.Dense"
+                                FullWidth="true"
+                                Class="module-dialog-input module-dialog-select">
+                                @if (selectOptions.TryGetValue(key, out var options))
+                                {
+                                    @foreach (var option in options)
+                                    {
+                                        <MudSelectItem Value="@option.Value">@option.Text</MudSelectItem>
+                                    }
+                                }
+                            </MudSelect>
+                            @if (selectOptionErrors.TryGetValue(key, out var optionError))
+                            {
+                                <MudText Typo="Typo.caption" Color="Color.Error">@optionError</MudText>
+                            }
+                        </MudItem>
+                    }
+                    else
+                    {
+                        <MudItem xs="@((int)FieldLayout)">
+                        <MudTextField
+                            T="string"
+                            Label="@Field.Label"
+                            Placeholder="@Field.Placeholder"
+                            @bind-Value="FormValues[key]"
+                            Required="@Field.Required"
+                            Variant="Variant.Outlined"
+                            Margin="Margin.Dense"
+                            FullWidth="true"
+                            Class="module-dialog-input"
+                            InputClass="module-dialog-input-text" />
+                    </MudItem>
+                }
+                }
+            </MudGrid>
+        </MudForm>
+    </DialogContent>
+
+    <DialogActions>
+        <div class="module-dialog-actions">
+            <MudButton OnClick="Cancel" Variant="Variant.Text" Color="Color.Default"  Class="module-dialog-cancel">
+                Cancel
+            </MudButton>
+            <MudButton OnClick="OnSubmit" Color="Color.Primary" Variant="Variant.Filled" Class="module-dialog-save" StartIcon="@Icons.Material.Outlined.Check">
+                Save changes
+            </MudButton>
+        </div>
+    </DialogActions>
+</MudDialog>

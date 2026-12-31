@@ -1,0 +1,113 @@
+@page "/login"
+@layout LoginLayout
+@rendermode InteractiveServer
+@inject IApiService Api
+@inject NavigationManager Navigation
+
+<PageTitle>Sign in | NYK Operations</PageTitle>
+
+<section class="login-page">
+    <div class="login-card">
+        <aside class="login-visual">
+            <div class="login-brand">
+                <span class="brand-mark"><MudIcon Icon="@Icons.Material.Rounded.Warehouse" Size="Size.Medium" /></span>
+                <div>
+                    <strong>NYK</strong>
+                    <small>Yard operations</small>
+                </div>
+            </div>
+
+            <div class="visual-copy">
+                <span class="visual-label">WELCOME BACK</span>
+                <h1>Manage your yard from one workspace.</h1>
+                <p>Access operations, master data, and administration tools securely.</p>
+            </div>
+
+            <div class="visual-art" aria-hidden="true">
+                <span class="visual-orbit orbit-a"></span>
+                <span class="visual-orbit orbit-b"></span>
+                <span class="visual-dot dot-a"></span>
+                <span class="visual-dot dot-b"></span>
+                <div class="workspace-card">
+                    <span class="workspace-card-icon"><MudIcon Icon="@Icons.Material.Rounded.GridView" Size="Size.Small" /></span>
+                    <div>
+                        <strong>Operations</strong>
+                        <small>Workspace overview</small>
+                    </div>
+                    <MudIcon Icon="@Icons.Material.Rounded.ArrowOutward" Size="Size.Small" Class="workspace-arrow" />
+                </div>
+            </div>
+
+            <span class="visual-status"><i></i> All systems connected</span>
+        </aside>
+
+        <div class="login-form-panel">
+            <div class="login-form-wrap">
+                <div class="mobile-brand">
+                    <span class="brand-mark"><MudIcon Icon="@Icons.Material.Rounded.Warehouse" Size="Size.Medium" /></span>
+                    <strong>NYK Operations</strong>
+                </div>
+
+                <header>
+                    <span class="form-eyebrow">SECURE ACCESS</span>
+                    <h2>Sign in to your account</h2>
+                    <p>Enter your credentials to continue.</p>
+                </header>
+
+                <MudForm @ref="LoginForm">
+                    <MudTextField T="string"
+                                  Label="Username"
+                                  Placeholder="Enter your username"
+                                  @bind-Value="LoginFormValues.UserName"
+                                  Required="true"
+                                  Variant="Variant.Outlined"
+                                  Margin="Margin.Dense"
+                                  FullWidth="true"
+                                  Class="module-dialog-input" />
+                    <MudTextField T="string"
+                                  Label="Password"
+                                  Placeholder="Enter your password"
+                                  @bind-Value="LoginFormValues.PasswordHash"
+                                  Required="true"
+                                  InputType="@(showPassword ? InputType.Text : InputType.Password)"
+                                  Adornment="Adornment.End"
+                                  AdornmentIcon="@(!showPassword ? Icons.Material.Rounded.VisibilityOff : Icons.Material.Rounded.Visibility)"
+                                  OnAdornmentClick="TogglePasswordVisibility"
+                                  Variant="Variant.Outlined"
+                                  Margin="Margin.Dense"
+                                  FullWidth="true"
+                                  Class="module-dialog-input" />
+                </MudForm>
+
+                <div class="login-actions">
+                    @if (!string.IsNullOrWhiteSpace(errorMessage))
+                    {
+                        <div class="login-error" role="alert">@errorMessage</div>
+                    }
+
+                    <button type="button"
+                            class="login-button"
+                            @onclick="HandleLogin"
+                            disabled="@isSubmitting"
+                            aria-busy="@isSubmitting">
+                        @if (isSubmitting)
+                        {
+                            <MudProgressCircular Indeterminate="true" Size="Size.Small" />
+                            <span>Signing in...</span>
+                        }
+                        else
+                        {
+                            <span>Sign in</span>
+                        }
+                    </button>
+                </div>
+
+                <div class="login-footer">
+                    <span>NYK Yard Management</span>
+                    <span>Secure workspace</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

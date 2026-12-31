@@ -1,0 +1,186 @@
+.app-shell {
+    min-height: 100vh;
+    background: #f5f7fa;
+}
+
+.main-panel {
+    min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin-left: 268px;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 1px solid #e8ecf1;
+    background: rgb(255 255 255 / 94%);
+    backdrop-filter: blur(12px);
+}
+
+.breadcrumbs,
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.breadcrumbs {
+    color: #8a96a7;
+    font-size: 12px;
+}
+
+.breadcrumbs ::deep svg {
+    width: 14px;
+    height: 14px;
+    color: #b0bac7;
+}
+
+.breadcrumbs strong {
+    color: #344054;
+    font-weight: 600;
+}
+
+.topbar-actions {
+    gap: 12px;
+}
+
+.topbar-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #7d8999;
+    font-size: 11px;
+}
+
+.topbar-status span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #36a875;
+}
+
+.topbar-icon,
+.topbar-avatar {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e5eaf0;
+    border-radius: 8px;
+    background: #fff;
+    color: #6f7c8f;
+    cursor: pointer;
+}
+
+.topbar-avatar {
+    border-color: #e2e8fb;
+    background: #eef0ff;
+    color: #5661ad;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.topbar-logout {
+    min-height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 12px;
+    border: 1px solid #f1c8c2;
+    border-radius: 8px;
+    background: #fff8f6;
+    color: #b42318;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    box-shadow: 0 3px 8px #b4231809;
+    transition: border-color 140ms ease, background 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+
+.topbar-logout ::deep svg,
+.topbar-logout ::deep .mud-progress-circular {
+    width: 16px;
+    height: 16px;
+}
+
+.topbar-logout:hover:not(:disabled) {
+    border-color: #e79d93;
+    background: #fff1ee;
+    color: #912018;
+    box-shadow: 0 5px 12px #b4231814;
+    transform: translateY(-1px);
+}
+
+.topbar-logout:focus-visible {
+    outline: 3px solid #f0b7ae;
+    outline-offset: 2px;
+}
+
+.topbar-logout:disabled {
+    cursor: wait;
+    opacity: 0.72;
+}
+
+.main-content {
+    flex: 1;
+}
+
+article.content {
+    width: min(100%, 1440px);
+    margin: 0 auto;
+}
+
+#blazor-error-ui {
+    color: #7a271a;
+    background: #fff4ed;
+    bottom: 0;
+    box-shadow: 0 -2px 8px #34405418;
+    box-sizing: border-box;
+    display: none;
+    left: 0;
+    padding: 12px 20px;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 12px;
+    top: 10px;
+}
+
+@media (max-width: 700px) {
+    .main-panel {
+        margin-left: 0;
+    }
+
+    .topbar {
+        height: 52px;
+        padding: 0 16px;
+    }
+
+    .topbar-status {
+        display: none;
+    }
+
+    .topbar-logout {
+        width: 34px;
+        padding: 0;
+    }
+
+    .topbar-logout span {
+        display: none;
+    }
+
+}

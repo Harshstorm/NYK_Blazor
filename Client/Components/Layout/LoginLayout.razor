@@ -1,0 +1,36 @@
+@inherits LayoutComponentBase
+
+<MudThemeProvider Theme="@Theme" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<main class="login-layout">
+    @Body
+</main>
+
+@code {
+    private readonly MudTheme Theme = new()
+    {
+        PaletteLight = new PaletteLight
+        {
+            Primary = "#246fc5",
+            PrimaryDarken = "#1d5aa4",
+            PrimaryLighten = "#eaf3ff",
+            Secondary = "#4d9b8a",
+            Background = "#f5f7fa",
+            Surface = "#ffffff",
+            TextPrimary = "#202b3c",
+            TextSecondary = "#69778b",
+            LinesDefault = "#e5eaf0",
+            ActionDefault = "#667286"
+        },
+        Typography = new Typography
+        {
+            Default = new DefaultTypography
+            {
+                FontFamily = new[] { "Google Sans", "sans-serif" }
+            }
+        }
+    };
+}

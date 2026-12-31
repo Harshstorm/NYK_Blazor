@@ -1,0 +1,91 @@
+﻿@inherits LayoutComponentBase
+
+
+<MudThemeProvider Theme="@Theme" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<div class="app-shell">
+    <NavMenu OrgId="@ActiveOrgId" />
+    <main class="main-panel">
+        <header class="topbar">
+            <div class="breadcrumbs">
+                <span>Workspace</span>
+                <MudIcon Icon="@Icons.Material.Rounded.ChevronRight" Size="Size.Small" />
+                @if ( ActiveUser is not null ){
+                <strong>@ActiveUser.UserName</strong>
+                }
+            </div>
+            <div class="topbar-actions">
+                <span class="topbar-status"><span></span> Connected</span>
+                <button class="topbar-icon" type="button" aria-label="Help">
+                    <MudIcon Icon="@Icons.Material.Rounded.HelpOutline" Size="Size.Small" />
+                </button>
+                <button class="topbar-avatar" type="button" aria-label="Workspace profile">NY</button>
+                <button class="topbar-logout"
+                        type="button"
+                        @onclick="Logout"
+                        disabled="@isLoggingOut"
+                        aria-label="Logout"
+                        title="Logout">
+                    @if (isLoggingOut)
+                    {
+                        <MudProgressCircular Indeterminate="true" Size="Size.Small" />
+                    }
+                    else
+                    {
+                        <MudIcon Icon="@Icons.Material.Rounded.Logout" Size="Size.Small" />
+                    }
+                    <span>@(isLoggingOut ? "Logging out..." : "Logout")</span>
+                </button>
+            </div>
+        </header>
+
+        <MudMainContent Class="main-content" Style="padding: 30px;">
+            <article class="content m-0 p-0">
+                @Body
+            </article>
+        </MudMainContent>
+    </main>
+</div>
+
+@* <AiChat /> *@
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">×</span>
+</div>
+
+
+
+@code {
+    private readonly MudTheme Theme = new()
+    {
+        PaletteLight = new PaletteLight
+        {
+            Primary = "#246fc5",
+            PrimaryDarken = "#1d5aa4",
+            PrimaryLighten = "#eaf3ff",
+            Secondary = "#4d9b8a",
+            Background = "#f5f7fa",
+            Surface = "#ffffff",
+            TextPrimary = "#202b3c",
+            TextSecondary = "#69778b",
+            AppbarBackground = "#ffffff",
+            AppbarText = "#344054",
+            DrawerBackground = "#fbfcfe",
+            DrawerText = "#546174",
+            LinesDefault = "#e5eaf0",
+            ActionDefault = "#667286"
+        },
+        Typography = new Typography
+        {
+            Default = new DefaultTypography
+            {
+                FontFamily = new[] { "Google Sans", "sans-serif" }
+            }
+        }
+    };
+}

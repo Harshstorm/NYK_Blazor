@@ -1,0 +1,67 @@
+<div class="ai-chat">
+    @if (isAiChatOpen)
+    {
+        <section class="ai-chat-panel" id="ai-chat-panel" aria-label="AI assistant chat">
+            <header class="ai-chat-header">
+                <div class="ai-chat-heading">
+                    <span class="ai-chat-mark">
+                        <MudIcon Icon="@Icons.Material.Filled.AutoAwesome" Size="Size.Small" />
+                    </span>
+                    <div>
+                        <strong>AI Assistant</strong>
+                        <span>Here to help with your workspace</span>
+                    </div>
+                </div>
+                <button class="ai-chat-close" type="button" aria-label="Close chat" @onclick="ToggleAiChat">
+                    <MudIcon Icon="@Icons.Material.Rounded.Close" Size="Size.Small" />
+                </button>
+            </header>
+
+            <div class="ai-chat-messages" aria-live="polite" @ref="chatMessagesElement">
+                <div class="ai-message">
+                    <span class="ai-message-mark">
+                        <MudIcon Icon="@Icons.Material.Filled.AutoAwesome" Size="Size.Small" />
+                    </span>
+                    <p>Hi! What would you like help with today?</p>
+                </div>
+                @foreach (var message in aiChatMessages)
+                {
+                    <div class="ai-message @(message.IsUser ? "ai-message-user" : "ai-message-assistant")">
+                        @if (!message.IsUser)
+                        {
+                            <span class="ai-message-mark">
+                                <MudIcon Icon="@Icons.Material.Filled.AutoAwesome" Size="Size.Small" />
+                            </span>
+                        }
+                        <p>@message.Text</p>
+                    </div>
+                }
+            </div>
+
+            <form class="ai-chat-composer" @onsubmit="SendAiMessage" @onsubmit:preventDefault>
+                <textarea @bind="aiPrompt"
+                          @bind:event="oninput"
+                          aria-label="Your message"
+                          placeholder="Ask me anything..."
+                          rows="1"></textarea>
+                <button type="submit"
+                        aria-label="Send message"
+                        title="Send message"
+                        disabled="@string.IsNullOrWhiteSpace(aiPrompt)">
+                    <MudIcon Icon="@Icons.Material.Rounded.ArrowUpward" Size="Size.Small" />
+                </button>
+            </form>
+            <span class="ai-chat-caption">AI can make mistakes. Check important information.</span>
+        </section>
+    }
+
+    <button class="ai-chat-launcher"
+            type="button"
+            aria-expanded="@isAiChatOpen"
+            aria-controls="ai-chat-panel"
+            @onclick="ToggleAiChat">
+        <MudIcon Icon="@Icons.Material.Filled.AutoAwesome" Size="Size.Small" />
+        <span>@(isAiChatOpen ? "Close chat" : "Ask AI")</span>
+    </button>
+</div>
+
