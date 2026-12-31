@@ -27,7 +27,7 @@ namespace API_Project.Controllers.Admin
         [HttpPost("User_CRUD")]
         public async Task<IActionResult> User_CRUD([FromBody] User request)
         {
-            if (request.Mode is not ("GET_USERS" or "GET_USER_BY_ID" or "GET_USER_BY_UNIT" or "CREATE_USER" or "UPDATE_USER" or "DELETE_USER"))
+            if (request.Mode is not ("GET_USERS" or "GET_USER_BY_ID" or "GET_USERS_BY_UNIT" or "CREATE_USER" or "UPDATE_USER" or "DELETE_USER"))
             {
                 return BadRequest(new { Success = false, Message = "A valid Mode is required." });
             }
@@ -56,7 +56,7 @@ namespace API_Project.Controllers.Admin
                 parameters.Add("@UpdatedAt", request.UpdatedAt);
                 parameters.Add("@UpdatedBy", request.UpdatedBy);
 
-                if (request.Mode is "GET_USERS" or "GET_USER_BY_ID" or "GET_USER_BY_UNIT")
+                if (request.Mode is "GET_USERS" or "GET_USER_BY_ID" or "GET_USERS_BY_UNIT")
                 {
                     var Users = await _dapper.GetTaskAsync<User>("USER_CRUD", parameters);
 

@@ -45,7 +45,7 @@ namespace NYK_Blazor_Frontend.Components.Admin
             },
             Cruds = new()
             {
-               List = "GET_USERS",
+               List = "GET_USERS_BY_UNIT",
                Create = "CREATE_USER",
                Update = "UPDATE_USER",
                Delete = "DELETE_USER"
